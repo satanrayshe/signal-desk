@@ -62,7 +62,7 @@ flowchart LR
 | Code quality | One small module per agent in `js/agents/`, pure functions with JSDoc, no build step, no dependencies. The same modules run in the browser, in the tests and in `tools/make_outputs.mjs`. |
 | Security | Content-Security-Policy (`script-src 'self'`, no inline script, no `eval`), all untrusted text escaped before rendering, prompt-injection quarantine, optional API key kept in memory only and never stored or committed, no secrets in the repo. See [SECURITY.md](SECURITY.md). |
 | Efficiency | Full analysis of 24 stocks and 300+ headlines runs in about 30 ms in the browser. Per-item text analysis is cached, burst detection is capped per company, the core makes zero model calls (zero running cost), and the snapshot is gzipped to about 250 KB. |
-| Testing | `npm test` runs dependency-free `node --test` suites: injection detection, hype bursts, citation integrity, probability range, portfolio limits, loader tolerance, the committed snapshot, and the three market shocks end to end. CI runs them on every push and before any data refresh is committed. `npm run coverage` reports about 96% line coverage of the modules the tests load (the browser UI in `js/ui.js` is not unit-tested). |
+| Testing | `npm test` runs dependency-free `node --test` suites: injection detection, hype bursts, citation integrity, probability range, portfolio limits, loader tolerance, the committed snapshot, and the three market shocks end to end. CI runs them on every push and before any data refresh is committed. `npm run coverage` reports about 96% line coverage of the modules the tests load (the browser UI in `js/ui/` is not unit-tested). |
 | Accessibility | Semantic landmarks, skip link, labelled form controls, ARIA tabs with keyboard support, focus returned after the source drawer closes, `aria-live` re-run announcements, text alternatives for charts, WCAG AA contrast, reduced-motion support and a Hindi toggle. |
 | Google services | Google News RSS supplies the headlines. Google Gemini (`gemini-2.5-flash`) can write an optional plain-language summary with the user's own key, and is sent accepted evidence only. |
 
@@ -87,8 +87,8 @@ Signal Desk tries to be right, sourced and hard to fool:
 | 4 | Cite everything | `js/text.js` (`extractClaims`), `js/engine.js` (`verifyCitations`) | Each claim carries a document id, start and end offsets, and the quoted snippet. `verifyCitations` checks that every snippet is a verbatim substring at its offsets. Headline claims link to the article; price claims cite the snapshot file and date range. |
 | 5 | Reject manipulation | `js/text.js` (`INJECTION`, `detectInjection`), `js/agents/skeptic.js` (`findBursts`, `credibility`, `runSkeptic`) | Quarantines prompt injections, near-duplicate hype bursts, promotional language from weak sources, and severe claims with no official or multi-publisher support. Quarantined items add no claims to any forecast. |
 | 6 | Manage risk | `js/portfolio.js` (`buildPortfolio`, `LIMITS`), `js/backtest.js` (`backtest`) | Long-only paper portfolio: 10% per position, 30% per sector, 90% maximum invested, 8% drawdown stop. Three stress tests. Sharpe and maximum drawdown against the NIFTY 50 on the walk-forward path. |
-| 7 | Explain simply | `js/explain.js` (`summary`), `js/ui.js` | Plain-language summary lines in English and Hindi, a glossary for first-time investors, and a debate view that reads top to bottom. |
-| 8 | Guardrails | `js/ui.js`, `js/explain.js` (`summary`, `exportForecasts`, `exportPortfolio`) | A permanent banner: education, not advice; paper trades only; no promised returns. Every summary and every export carries the disclosure. The engine never outputs "buy" or "sell". |
+| 7 | Explain simply | `js/explain.js` (`summary`), `js/ui/company.js` (`renderCompany`), `js/ui/learn.js` (`renderLearn`) | Plain-language summary lines in English and Hindi, a glossary for first-time investors, and a debate view that reads top to bottom. |
+| 8 | Guardrails | `js/ui/render.js` (`render`), `js/ui/strings.js` (`STRINGS`), `js/explain.js` (`summary`, `exportForecasts`, `exportPortfolio`) | A permanent banner: education, not advice; paper trades only; no promised returns. Every summary and every export carries the disclosure. The engine never outputs "buy" or "sell". |
 
 ## The three market-shock tests
 
@@ -213,6 +213,43 @@ Quarantined items add no claims to any forecast. The one indirect effect is deli
 - The core makes zero language-model calls, so running cost is zero and results are deterministic and reproducible.
 - Small pure modules: the same code runs in the browser, in the tests and in `tools/make_outputs.mjs`.
 - Complexity: analysis is O(items x rules) for claim extraction, plus an O(n^2) similarity check per company for burst detection, capped at the 400 most recent items per company. The backtest re-runs the analysis at each checkpoint. Per-item text analysis is cached, so a re-run after adding one item only parses the new item.
+
+## Project structure
+
+| Path | What it holds |
+|---|---|
+| `index.html`, `css/style.css` | The single page and its styles. The page loads one entry module, `js/ui/main.js`. |
+| `js/util.js` | Numeric helpers and shared constants (forecast horizon, prior shrink). |
+| `js/loader.js` | Tolerant dataset loader for the browser and for Node. |
+| `js/text.js` | Sentence splitting, the claim lexicon, policy-rate parsing and injection patterns. |
+| `js/features.js` | Price features: returns against the index, volatility, beta, volume spikes. |
+| `js/agents/skeptic.js` | Skeptic: credibility, corroboration, hype bursts, injection screening. |
+| `js/agents/bull.js`, `js/agents/bear.js` | Bull and Bear: the cases for and against, from accepted evidence. |
+| `js/agents/macro.js` | Macro: policy-rate events mapped to sector sensitivity. |
+| `js/agents/judge.js` | Judge: log-odds to a calibrated probability. |
+| `js/engine.js` | Orchestrator: one analysis pass, citation check, full run. |
+| `js/backtest.js` | Walk-forward calibration and the paper-portfolio path. |
+| `js/portfolio.js` | Paper portfolio, risk limits and stress tests. |
+| `js/explain.js` | Plain-language summaries and the JSON exports. |
+| `js/shocks.js` | Scripted market-shock test items. |
+| `js/ui/main.js` | Entry point: event wiring, hash flags, first run. |
+| `js/ui/state.js` | Shared UI state and dataset lookups. |
+| `js/ui/strings.js` | Banner and glossary text in English and Hindi. |
+| `js/ui/format.js` | HTML escaping and number formatting. |
+| `js/ui/components.js` | Shared fragments: citation chips, charts, shock panel, "what changed" box. |
+| `js/ui/render.js` | Page render and tab switching. |
+| `js/ui/dashboard.js` | Dashboard tab. |
+| `js/ui/company.js` | Forecast and debate tab. |
+| `js/ui/feed.js` | Feed and quarantine tab, with the add-an-item form. |
+| `js/ui/portfolio.js` | Paper portfolio tab. |
+| `js/ui/learn.js` | Learn and data tab. |
+| `js/ui/drawer.js` | Source drawer behind each citation chip. |
+| `js/ui/actions.js` | Re-run, add items, shock tests, downloads. |
+| `js/ui/gemini.js` | Optional Gemini rewording of the summary. |
+| `tests/` | `node --test` suites and the synthetic fixture market. |
+| `tools/` | Node helpers: read a dataset folder, regenerate `outputs/`. |
+| `data/` | `fetch.py` and the committed snapshot. |
+| `eslint.config.js`, `.editorconfig` | Lint rules (`npm run lint`) and editor settings. |
 
 ## Testing
 
