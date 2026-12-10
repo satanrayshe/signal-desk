@@ -8,6 +8,11 @@
     "test": "node --test",
     "coverage": "node --test --experimental-test-coverage",
     "outputs": "node tools/make_outputs.mjs",
-    "lint": "npx --yes eslint@9 ."
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0"
   }
 }

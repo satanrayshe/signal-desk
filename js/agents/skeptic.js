@@ -1,6 +1,7 @@
 /**
  * Skeptic / Verifier agent: source credibility, corroboration, coordinated-hype bursts
- * and prompt-injection screening. Anything it quarantines contributes zero to a forecast.
+ * and prompt-injection screening. Anything it quarantines adds no claims to a forecast; quarantined hype can
+ * also cut the weight of the price momentum it may have caused.
  */
 import { clamp } from '../util.js';
 import { prep, citeOf, RULE_BY_KEY, detectInjection } from '../text.js';

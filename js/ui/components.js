@@ -84,6 +84,6 @@ export function changesBox() {
   const verdicts = ch.verdicts.map((v) => `<li><span class="pill ${v.status === 'quarantined' ? 'q' : 'ok'}">${v.status}</span> ${esc(v.title)}${v.reason ? `<div class="reason">${esc(v.reason)}</div>` : ''}</li>`).join('');
   return `<div class="changes"><h2>What changed in the last re-run</h2>
     <ul class="list">${verdicts}</ul>
-    <p><b>${ch.moves.length}</b> of ${state.result.forecasts.length} forecasts moved.${ch.moves.length ? '' : ' Quarantined items have exactly zero effect on any forecast.'}</p>
+    <p><b>${ch.moves.length}</b> of ${state.result.forecasts.length} forecasts moved.${ch.moves.length ? '' : ' Quarantined items add nothing to any forecast.'}</p>
     ${rows ? `<ul class="list">${rows}</ul>` : ''}</div>`;
 }

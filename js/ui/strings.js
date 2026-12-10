@@ -10,7 +10,7 @@ export const STRINGS = {
       ['Probability', 'How likely we think something is. 55% means that in 100 similar situations we expect it to happen about 55 times, and not happen 45 times.'],
       ['Beating the index', 'The NIFTY 50 index is the average of 50 large Indian companies. A stock "beats the index" when it does better than that average over the same period.'],
       ['Citation', 'The exact record a claim comes from. Click any blue tag to see the passage or data rows.'],
-      ['Quarantine', 'Items we refuse to use: unverified rumours, copy-paste promotion, and text that tries to give the analyst instructions. They have zero effect on forecasts.'],
+      ['Quarantine', 'Items we refuse to use: unverified rumours, copy-paste promotion, and text that tries to give the analyst instructions. They add nothing to the forecasts.'],
       ['Paper portfolio', 'A pretend portfolio with no real money, used to practise and to test ideas.'],
       ['Drawdown', 'How far a portfolio has fallen from its highest point. Our rule: step aside to cash if it falls 8%.'],
       ['Sharpe ratio', 'Return earned per unit of bumpiness. Higher is better; below zero means the bumps were not rewarded.'],

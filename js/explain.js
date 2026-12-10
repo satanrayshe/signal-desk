@@ -32,7 +32,7 @@ export function summary(f, lang) {
     if (f.bull[0]) lines.push('Biggest point in favour: ' + f.bull[0].en + '.');
     if (f.bear[0]) lines.push('Biggest point against: ' + f.bear[0].en + '.');
     if (f.macro[0]) lines.push('Economy: ' + f.macro[0].en + '.');
-    if (f.ignored.length) lines.push('We set aside ' + f.ignored.length + ' item' + (f.ignored.length > 1 ? 's' : '') + ' about this company because they were unverified, promotional or an attempt to manipulate the analysis. They have zero effect on the estimate.');
+    if (f.ignored.length) lines.push('We set aside ' + f.ignored.length + ' item' + (f.ignored.length > 1 ? 's' : '') + ' about this company because they were unverified, promotional or an attempt to manipulate the analysis. They add nothing to the estimate.');
     lines.push('For learning only, not investment advice. In about ' + (100 - P) + ' cases out of 100 the opposite would happen.');
   }
   return lines;

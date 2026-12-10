@@ -1,12 +1,6 @@
-/**
- * ESLint flat config. ESLint is run through npx with no local install (`npm run lint`),
- * so its bundled packages are resolved relative to the ESLint binary, not this folder.
- */
-import { createRequire } from 'node:module';
-
-const require = createRequire(process.argv[1]);
-const js = require('@eslint/js');
-const globals = require('globals');
+/** ESLint flat config. Install the dev tools with `npm install`, then run `npm run lint`. */
+import js from '@eslint/js';
+import globals from 'globals';
 
 export default [
   { ignores: ['data/**', 'outputs/**', 'docs/**', 'node_modules/**'] },
