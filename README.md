@@ -137,6 +137,7 @@ Quarantined items contribute exactly zero to the forecast. The optional language
 ### Risk management
 
 - Long-only paper portfolio, sized by edge over volatility.
+- Conviction scaling: total exposure is scaled by the average calibrated edge of the picks, with a floor of 25% of the maximum. When the backtest shows little edge, most of the portfolio stays in cash.
 - Hard limits in `LIMITS`: 10% per position, 30% per sector, 90% maximum invested, 8% drawdown stop. The remainder is cash.
 - Stress tests: market falls 10%, a surprise 50 bps rate hike, the largest holding gaps down 20%. Each shows the portfolio loss and whether it would breach the stop.
 - Sharpe ratio and maximum drawdown on the walk-forward path, next to the NIFTY 50.
@@ -196,6 +197,8 @@ See [SECURITY.md](SECURITY.md) for the threat model and how to report a problem.
 ## Limitations
 
 - Headline history covers only recent weeks, so the walk-forward backtest is driven mostly by price features. The Brier score says little about how well the text signals are calibrated.
+- On the snapshot committed at launch, the walk-forward Brier score was about 0.2505 against 0.25 for a coin toss, and the paper portfolio slightly trailed the NIFTY 50 with a much smaller drawdown. The signals showed no measurable 4-week edge in that window, which is why forecasts sit within a few points of 50% and the portfolio is mostly cash. The app shows the current figures.
+- The shrink factor is fitted on the same window the portfolio path is drawn from, so that path is in-sample for this one parameter.
 - The backtest window is short and its forecasts overlap. Sharpe and drawdown figures from it are indicative, not evidence of skill.
 - The claim lexicon is a fixed set of English patterns. It will miss unusual wording, sarcasm and most non-English text.
 - Headlines are titles and short snippets, not full articles.

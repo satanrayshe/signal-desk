@@ -6,7 +6,7 @@
   "target": "stock return minus index return over the horizon is positive",
   "calibration": {
     "shrink": 0.14,
-    "walk_forward_brier": 0.2504720647356245,
+    "walk_forward_brier": 0.25047557592336156,
     "coin_toss_brier": 0.25,
     "samples": 408
   },
@@ -121,7 +121,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "DLF P/E 43.61 vs universe median 21.11"
+            "quote": "DLF P/E 42.76 vs universe median 21.07"
           }
         },
         {
@@ -164,7 +164,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "DRREDDY P/E 42.26 vs universe median 21.11"
+            "quote": "DRREDDY P/E 42.19 vs universe median 21.07"
           }
         }
       ],
@@ -207,7 +207,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "EICHERMOT P/E 38.03 vs universe median 21.11"
+            "quote": "EICHERMOT P/E 38.03 vs universe median 21.07"
           }
         },
         {
@@ -298,7 +298,7 @@
           "weight": 0.1,
           "citation": {
             "source": "companies.json",
-            "quote": "HINDALCO P/E 10.52 vs universe median 21.11"
+            "quote": "HINDALCO P/E 10.56 vs universe median 21.07"
           }
         },
         {
@@ -361,7 +361,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "HINDUNILVR P/E 49.72 vs universe median 21.11"
+            "quote": "HINDUNILVR P/E 49.29 vs universe median 21.07"
           }
         },
         {
@@ -497,7 +497,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "LT P/E 31.85 vs universe median 21.11"
+            "quote": "LT P/E 31.85 vs universe median 21.07"
           }
         },
         {
@@ -542,7 +542,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "MARUTI P/E 32.22 vs universe median 21.11"
+            "quote": "MARUTI P/E 32.22 vs universe median 21.07"
           }
         },
         {
@@ -585,7 +585,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "NESTLEIND P/E 61.09 vs universe median 21.11"
+            "quote": "NESTLEIND P/E 61.09 vs universe median 21.07"
           }
         },
         {
@@ -619,7 +619,7 @@
           "weight": 0.1,
           "citation": {
             "source": "companies.json",
-            "quote": "NTPC P/E 10.43 vs universe median 21.11"
+            "quote": "NTPC P/E 10.43 vs universe median 21.07"
           }
         },
         {
@@ -662,7 +662,7 @@
           "weight": 0.1,
           "citation": {
             "source": "companies.json",
-            "quote": "ONGC P/E 5.72 vs universe median 21.11"
+            "quote": "ONGC P/E 5.72 vs universe median 21.07"
           }
         },
         {
@@ -720,9 +720,7 @@
           }
         }
       ],
-      "quarantined_items_ignored": [
-        "gn-0661269099"
-      ]
+      "quarantined_items_ignored": []
     },
     {
       "company": "SBIN",
@@ -750,7 +748,7 @@
           "weight": 0.1,
           "citation": {
             "source": "companies.json",
-            "quote": "SBIN P/E 11.44 vs universe median 21.11"
+            "quote": "SBIN P/E 11.61 vs universe median 21.07"
           }
         },
         {
@@ -829,7 +827,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "SUNPHARMA P/E 41.6 vs universe median 21.11"
+            "quote": "SUNPHARMA P/E 41.6 vs universe median 21.07"
           }
         },
         {
@@ -962,7 +960,7 @@
           "weight": -0.2,
           "citation": {
             "source": "companies.json",
-            "quote": "ULTRACEMCO P/E 41.09 vs universe median 21.11"
+            "quote": "ULTRACEMCO P/E 41.31 vs universe median 21.07"
           }
         },
         {
@@ -981,13 +979,6 @@
     }
   ],
   "quarantine": [
-    {
-      "id": "gn-0661269099",
-      "origin": "feed",
-      "reasons": [
-        "Unverified claim (a regulatory action is reported): no official document supports it and fewer than two independent news publishers report it"
-      ]
-    },
     {
       "id": "gn-c57193fc79",
       "origin": "feed",
