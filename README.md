@@ -215,4 +215,6 @@ Signal Desk is an educational tool. It is not investment advice and is not a SEB
 
 MIT. See [LICENSE](LICENSE).
 
-<!-- AI-DISCLOSURE -->
+## AI coding assistants
+
+AI coding assistants were used to build Signal Desk, as the promptwaves rules allow. They helped write and refactor the code, the tests and this documentation. The figures reported here come from running the app and its test suite. At runtime the app calls no hosted model unless you paste your own Gemini key, which only rewords the summary.
