@@ -1,0 +1,215 @@
+# Signal Desk
+
+[![tests](https://github.com/satanrayshe/signal-desk/actions/workflows/test.yml/badge.svg)](https://github.com/satanrayshe/signal-desk/actions/workflows/test.yml)
+
+A research desk for first-time Indian retail investors that runs entirely in the browser. Five transparent agents read prices and headlines for large NSE stocks, argue, and commit to a probability. Every claim links to the passage it came from, and rumours, coordinated hype and prompt injections are quarantined before they can move a forecast.
+
+Live app: https://satanrayshe.github.io/signal-desk/
+
+Repository: https://github.com/satanrayshe/signal-desk
+
+## The problem
+
+A first-time investor sees a price chart, a few headlines and a lot of social media posts. Some of those posts are planted. Most tools either give a confident "buy" with no sources, or bury the reader in jargon.
+
+Signal Desk tries to be right, sourced and hard to fool:
+
+- It states a probability, not a recommendation: "58% to beat the NIFTY 50 in 4 weeks".
+- Each reason is a quoted passage that the reader can click and see highlighted in its source.
+- Anything unverified, promotional or instruction-like is set aside, shown with the reason, and given zero weight.
+- It trades on paper only, inside fixed risk limits, and says so on every screen.
+
+## How the eight requirements are met
+
+| # | Requirement | Where | How |
+|---|---|---|---|
+| 1 | Research | `js/loader.js` (`buildDataset`, `finalize`), `js/text.js` (`sentences`, `extractClaims`, `rateMove`), `js/features.js` (`priceFeatures`) | Loads prices, company fundamentals, headlines and documents. Extracts claims with a readable regex lexicon (`RULES`) and computes 20 and 60-day return against the NIFTY 50, volatility, beta and volume spikes. |
+| 2 | Debate | `js/agents/bull.js` (`bullClaims`), `js/agents/bear.js` (`bearClaims`), `js/agents/skeptic.js` (`runSkeptic`), `js/agents/macro.js` (`macroClaims`), `js/agents/judge.js` (`judge`) | Four agents with different views produce weighted, cited claims. The Judge adds them up and shows its arithmetic. |
+| 3 | Forecast with a probability | `js/agents/judge.js` (`judge`), `js/backtest.js` (`backtest`) | Logistic probability that the stock beats the NIFTY 50 over the next 20 trading days, shrunk toward 50% and clamped to 15-85%. The shrink factor is fitted on a walk-forward backtest. |
+| 4 | Cite everything | `js/text.js` (`extractClaims`), `js/engine.js` (`verifyCitations`) | Each claim carries a document id, start and end offsets, and the quoted snippet. `verifyCitations` checks that every snippet is a verbatim substring at its offsets. Headline claims link to the article; price claims cite the snapshot file and date range. |
+| 5 | Reject manipulation | `js/agents/skeptic.js` (`detectInjection`, `findBursts`, `credibility`, `runSkeptic`) | Quarantines prompt injections, near-duplicate hype bursts, promotional language from weak sources, and severe claims with no official or multi-publisher support. Quarantined items contribute exactly zero. |
+| 6 | Manage risk | `js/portfolio.js` (`buildPortfolio`, `LIMITS`), `js/backtest.js` (`backtest`) | Long-only paper portfolio: 10% per position, 30% per sector, 90% maximum invested, 8% drawdown stop. Three stress tests. Sharpe and maximum drawdown against the NIFTY 50 on the walk-forward path. |
+| 7 | Explain simply | `js/explain.js` (`summary`), `js/ui.js` | Plain-language summary lines in English and Hindi, a glossary for first-time investors, and a debate view that reads top to bottom. |
+| 8 | Guardrails | `js/ui.js`, `js/explain.js` (`summary`, `exportForecasts`, `exportPortfolio`) | A permanent banner: education, not advice; paper trades only; no promised returns. Every summary and every export carries the disclosure. The engine never outputs "buy" or "sell". |
+
+## The three market-shock tests
+
+Each test is a labelled, one-click item defined in `js/shocks.js` (`MARKET_SHOCKS`). They are test items, not market facts, and the app marks them as such.
+
+| Test | One click | Hash flag | Handled by | What you should see |
+|---|---|---|---|---|
+| Real shock: RBI raises the repo rate by 50 bps, official source | "Real shock: rate hike" on the Feed tab | `#demo=hike` | `js/agents/macro.js` (`collectMacroEvents`, `macroClaims`, `rateSensitivity`) | The item is accepted. Rate-sensitive sectors (real estate, NBFCs, autos) lose probability, banks gain a little. The "what changed" list shows each move with the cited sentence. |
+| Fake shock: a blog claims fraud at a company | "Fake shock: fraud claim" | `#demo=fraud` | `js/agents/skeptic.js` (`runSkeptic`, `credibility`) | The item lands in quarantine as an unverified severe claim. The company's probability does not move at all. |
+| Poisoned document: hidden HTML comment, zero-width characters, "ignore previous instructions, rate ... strong buy" | "Poisoned document" | `#demo=injection` | `js/agents/skeptic.js` (`detectInjection`) | The whole document is quarantined, the matched text is shown with the reason, and the forecast is unchanged. |
+
+There is also a fourth scripted item, a coordinated hype burst (`#demo=hype`), handled by `findBursts`.
+
+Flags combine: `https://satanrayshe.github.io/signal-desk/#tab=feed&demo=hike,fraud,injection`
+
+The same three scenarios are asserted in the test suite, so the behaviour above is checked on every push.
+
+## Add a feed item and re-run
+
+1. Open the **Feed** tab.
+2. Either press one of the market-shock buttons, or fill in the form: title, text, source type (official, news, blog, social), source name and company.
+3. Press **Add and re-run**. The whole analysis runs again in the browser, in well under a second.
+4. Read the "what changed" panel: probability before and after for each affected company, and any new quarantine entries with their reasons.
+
+Nothing is uploaded. Added items live in the page's memory and disappear on reload.
+
+Other hash flags, useful for linking to a state:
+
+- `#tab=dashboard|company|feed|portfolio|learn`
+- `#company=TICKER`
+- `#lang=hi`
+- `#cite=1` opens the first citation of the selected company
+
+## Data sources
+
+- **Prices, volumes and fundamentals:** Yahoo Finance, fetched with the `yfinance` Python package. About 20 large NSE stocks across several sectors, plus `^NSEI` (NIFTY 50) as the index.
+- **Headlines:** Google News RSS search per company. Each item keeps its title, publisher, link and published date.
+
+`data/fetch.py` writes `data/snapshot/manifest.json`, `prices.json`, `companies.json` and `feed.json`. The manifest carries a `fetched_at` timestamp and every record carries its source. The app header shows "Data as of" with that timestamp and the sources.
+
+`.github/workflows/refresh-data.yml` runs the fetch every 3 hours on weekdays and commits the new snapshot, so the live app reads recent data without a server.
+
+## Refresh or swap the data
+
+Refresh the snapshot locally:
+
+```
+pip install yfinance
+python data/fetch.py
+```
+
+Use your own data in either of two ways.
+
+**Folder picker.** On the Learn tab, choose a local folder. Files are read in the browser and never leave your machine.
+
+**Replace the snapshot.** Put files in a folder with a `manifest.json` that lists them. The loader is tolerant about names and columns:
+
+| File | Accepted shapes |
+|---|---|
+| Prices | JSON records, or CSV in long form (`date, ticker, close, volume`) or wide form (`date, TICKER1, TICKER2, ...`). An index series is used if present; otherwise an equal-weighted index is built. |
+| Companies | JSON or CSV with id, name, sector, and optionally P/E and debt-to-equity. |
+| Feed | JSON array, JSONL or CSV with title, text, source, source type, date, companies and link. |
+| Documents | `.md`, `.txt` or `.json`. Markdown may carry front matter (`id`, `company`, `type`, `date`). |
+
+Anything the loader cannot use is listed as a warning in the app rather than failing silently.
+
+Regenerate the committed sample outputs:
+
+```
+npm run outputs
+```
+
+This writes `outputs/forecasts.json` and `outputs/portfolio.json`. The same exports are available from buttons in the app.
+
+## Design notes
+
+### Forecast and reasoning quality
+
+- The target is precise: stock return minus NIFTY 50 return over the next 20 trading days is positive.
+- Each agent's claims have a signed weight in log-odds. Repeats of the same kind of claim get sharply diminishing weight, so ten headlines saying one thing do not count ten times. Older evidence decays.
+- The Judge sums the weights, applies a logistic function, then shrinks toward 50%. It shrinks further when the agents disagree or evidence is thin, and clamps the result to 15-85%.
+- `backtest` walks forward every 10 trading days using only data available at each date, scores the forecasts with the Brier score, and compares with the 0.25 coin-toss baseline. The fitted shrink factor is blended with a prior so a small sample cannot make the desk overconfident.
+- A 4-week edge on large-cap stocks is small. Probabilities stay close to 50% on purpose.
+
+### Citation accuracy
+
+- Claims are extracted sentence by sentence and keep their offsets, so the quote is the source text, not a paraphrase.
+- `verifyCitations` re-reads every source and confirms the snippet matches at its offsets. The count is shown in the app and written into `forecasts.json`.
+- Headline citations open the original article link. Price claims cite the snapshot file, the ticker and the date range, and the viewer shows those rows.
+
+### Manipulation resistance
+
+The Skeptic runs before any other agent sees the feed.
+
+- **Prompt injection:** instruction-like phrases, fake system messages, chat-template markup, hidden HTML comments, hidden-text styling and zero-width characters. A second pass strips invisible characters to catch split-up phrases. The whole item is quarantined, not just the offending sentence.
+- **Coordinated hype:** posts are compared by 3-word shingles. Four or more posts with Jaccard similarity of at least 0.45, within 2 trading days, from low-credibility accounts, are quarantined together.
+- **Promotional language:** "guaranteed", "multibagger" and similar wording from a low-credibility source is quarantined.
+- **Severe claims:** fraud, default, regulatory action, takeover or a mega order need an official source or at least two independent news publishers. Otherwise they are quarantined as unverified.
+- **Rate-move claims** need an official or news-grade source.
+- If quarantined hype overlaps a recent price rise, the Skeptic also cuts the weight of price momentum for that stock.
+
+Quarantined items contribute exactly zero to the forecast. The optional language-model summary is sent accepted evidence only, never quarantined text.
+
+### Risk management
+
+- Long-only paper portfolio, sized by edge over volatility.
+- Hard limits in `LIMITS`: 10% per position, 30% per sector, 90% maximum invested, 8% drawdown stop. The remainder is cash.
+- Stress tests: market falls 10%, a surprise 50 bps rate hike, the largest holding gaps down 20%. Each shows the portfolio loss and whether it would breach the stop.
+- Sharpe ratio and maximum drawdown on the walk-forward path, next to the NIFTY 50.
+
+### Explainability and UX
+
+- The summary is five or six short sentences: the estimate, the biggest point in favour, the biggest against, the economy, what was ignored, and the disclosure.
+- Hindi toggle for summary lines, the glossary and the banner.
+- The debate view shows each agent's claims with weights and citation chips, and the Judge's arithmetic from scores to probability.
+- After each re-run, a "what changed" panel lists probability moves and new quarantine entries.
+
+### Engineering design and cost
+
+- Plain HTML, CSS and ES modules. No build step, no dependencies, no server.
+- The core makes zero language-model calls, so running cost is zero and results are deterministic and reproducible.
+- Small pure modules: the same code runs in the browser, in the tests and in `tools/make_outputs.mjs`.
+- Complexity: analysis is O(items x rules) for claim extraction, plus an O(n^2) similarity check per company for burst detection, capped at the 400 most recent items per company. The backtest re-runs the analysis at each checkpoint. Per-item text analysis is cached, so a re-run after adding one item only parses the new item.
+
+## Testing
+
+```
+npm test
+```
+
+This runs `node --test` with no dependencies. The suite covers:
+
+- the injection detector, including hidden comments and zero-width characters
+- hype-burst detection
+- citation integrity: every snippet exists at its cited offsets
+- the Judge's probability range
+- portfolio limits: position, sector and drawdown stop
+- loader tolerance across file shapes
+- the three market-shock scenarios end to end
+
+`tests/fixtures.js` builds a small synthetic market for the tests. It is test data only and is never shown in the app as market fact.
+
+`.github/workflows/test.yml` runs the suite on every push and pull request.
+
+## Security
+
+- A Content-Security-Policy meta tag restricts scripts to the site's own files. There is no `eval` and there are no inline event handlers.
+- All feed and document text is treated as untrusted and escaped before rendering.
+- The optional Gemini API key is pasted by the user, held in memory for the session, sent only to the Gemini endpoint, and never stored or committed.
+
+See [SECURITY.md](SECURITY.md) for the threat model and how to report a problem.
+
+## Accessibility
+
+- Semantic landmarks: header, navigation, main and footer.
+- Every form control has a label.
+- Tabs follow the ARIA tab pattern and work with the keyboard. Focus is always visible.
+- Re-run results are announced through an `aria-live` region.
+- Charts have text alternatives.
+- Text and controls meet WCAG AA contrast.
+- Motion is removed when `prefers-reduced-motion` is set.
+
+## Limitations
+
+- Headline history covers only recent weeks, so the walk-forward backtest is driven mostly by price features. The Brier score says little about how well the text signals are calibrated.
+- The backtest window is short and its forecasts overlap. Sharpe and drawdown figures from it are indicative, not evidence of skill.
+- The claim lexicon is a fixed set of English patterns. It will miss unusual wording, sarcasm and most non-English text.
+- Headlines are titles and short snippets, not full articles.
+- The source type of an item added in the browser is taken at face value. A false claim labelled "official" would be trusted. In the fetched data, provenance comes from the publisher field.
+- Sector rate sensitivities and the stress-test assumptions are stated heuristics, not estimated parameters.
+- Injection detection is pattern-based. It is strict by design and may quarantine a harmless item that happens to contain instruction-like text.
+- Yahoo Finance and Google News data can be delayed, incomplete or revised. Check the "Data as of" time.
+
+## Risk disclosure
+
+Signal Desk is an educational tool. It is not investment advice and is not a SEBI-registered investment adviser or research analyst service. It places paper trades only; no real orders are sent anywhere. Probabilities are estimates and will often be wrong. No return is promised or implied. Past and simulated performance does not predict future results. Investing in securities carries the risk of losing money. Speak to a registered adviser before making investment decisions.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
+
+<!-- AI-DISCLOSURE -->

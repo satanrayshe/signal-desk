@@ -1,0 +1,999 @@
+{
+  "generated_from": "NSE live snapshot",
+  "synthetic_sample": false,
+  "as_of": "2026-12-10",
+  "horizon_trading_days": 20,
+  "target": "stock return minus index return over the horizon is positive",
+  "calibration": {
+    "shrink": 0.14,
+    "walk_forward_brier": 0.2504720647356245,
+    "coin_toss_brier": 0.25,
+    "samples": 408
+  },
+  "citation_check": {
+    "claims": 63,
+    "verbatim_matches": 63
+  },
+  "disclaimer": "Educational output on paper trades only. Not investment advice. No returns are promised.",
+  "forecasts": [
+    {
+      "company": "AXISBANK",
+      "direction": "outperform",
+      "probability_beats_index": 0.51,
+      "statement": "51% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.165,
+        "bear": 0,
+        "macro": 0.113
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.165,
+          "citation": {
+            "source": "prices.json",
+            "quote": "AXISBANK 14.3% vs index 9.5% over 60 trading days; 6.6% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Banks companies usually benefit",
+          "weight": 0.113,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "BAJFINANCE",
+      "direction": "underperform",
+      "probability_beats_index": 0.485,
+      "statement": "52% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.069,
+        "bear": -0.169,
+        "macro": -0.362
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "management raised its guidance",
+          "weight": 0.069,
+          "citation": {
+            "doc": "gn-2191007aab",
+            "start": 0,
+            "end": 113,
+            "quote": "Bajaj Finance Share Price Recovers From Day’s Low as NBFC Raises FY27 Growth Outlook, Sees Over 30% Profit Growth"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.169,
+          "citation": {
+            "source": "prices.json",
+            "quote": "BAJFINANCE 2.9% vs index 9.5% over 60 trading days; -0.5% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; NBFC companies usually suffer",
+          "weight": -0.362,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "DLF",
+      "direction": "underperform",
+      "probability_beats_index": 0.488,
+      "statement": "51% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.279,
+        "bear": -0.2,
+        "macro": -0.452
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.279,
+          "citation": {
+            "source": "prices.json",
+            "quote": "DLF 20.2% vs index 9.5% over 60 trading days; 6.2% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "DLF P/E 43.61 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Real Estate companies usually suffer",
+          "weight": -0.452,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "DRREDDY",
+      "direction": "outperform",
+      "probability_beats_index": 0.503,
+      "statement": "50% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.304,
+        "bear": -0.2,
+        "macro": 0
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.304,
+          "citation": {
+            "source": "prices.json",
+            "quote": "DRREDDY 24.0% vs index 9.5% over 60 trading days; 2.9% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "DRREDDY P/E 42.26 vs universe median 21.11"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "EICHERMOT",
+      "direction": "underperform",
+      "probability_beats_index": 0.486,
+      "statement": "51% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.082,
+        "bear": -0.2,
+        "macro": -0.317
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.056,
+          "citation": {
+            "source": "prices.json",
+            "quote": "EICHERMOT 7.2% vs index 9.5% over 60 trading days; 8.7% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "bull",
+          "claim": "the business grew",
+          "weight": 0.026,
+          "citation": {
+            "doc": "gn-53ccb47cb5",
+            "start": 0,
+            "end": 78,
+            "quote": "Eicher Motors Limited (NSE:EICHERMOT) Royal Enfield November 2026 Sales Up 10%"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "EICHERMOT P/E 38.03 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Auto companies usually suffer",
+          "weight": -0.317,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "HCLTECH",
+      "direction": "outperform",
+      "probability_beats_index": 0.512,
+      "statement": "51% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.5,
+        "bear": 0,
+        "macro": 0
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.5,
+          "citation": {
+            "source": "prices.json",
+            "quote": "HCLTECH 30.1% vs index 9.5% over 60 trading days; 11.6% vs 1.8% over 20"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "HDFCBANK",
+      "direction": "outperform",
+      "probability_beats_index": 0.515,
+      "statement": "52% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.331,
+        "bear": 0,
+        "macro": 0.113
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.331,
+          "citation": {
+            "source": "prices.json",
+            "quote": "HDFCBANK 23.1% vs index 9.5% over 60 trading days; 5.9% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Banks companies usually benefit",
+          "weight": 0.113,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "HINDALCO",
+      "direction": "underperform",
+      "probability_beats_index": 0.481,
+      "statement": "52% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.1,
+        "bear": -0.5,
+        "macro": -0.181
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the stock is priced below its peers",
+          "weight": 0.1,
+          "citation": {
+            "source": "companies.json",
+            "quote": "HINDALCO P/E 10.52 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.5,
+          "citation": {
+            "source": "prices.json",
+            "quote": "HINDALCO -10.2% vs index 9.5% over 60 trading days; -5.4% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Metals companies usually suffer",
+          "weight": -0.181,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "HINDUNILVR",
+      "direction": "outperform",
+      "probability_beats_index": 0.501,
+      "statement": "50% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.274,
+        "bear": -0.2,
+        "macro": -0.045
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.251,
+          "citation": {
+            "source": "prices.json",
+            "quote": "HINDUNILVR 15.4% vs index 9.5% over 60 trading days; 10.8% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "bull",
+          "claim": "the business grew",
+          "weight": 0.023,
+          "citation": {
+            "doc": "gn-6d915bd009",
+            "start": 0,
+            "end": 98,
+            "quote": "HUL Q2 FY27 Results: Profit Rises 4%, ₹19 Dividend Declared, Revenue up 15%, But Share Price Falls"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "HINDUNILVR P/E 49.72 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; FMCG companies usually suffer",
+          "weight": -0.045,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "ICICIBANK",
+      "direction": "outperform",
+      "probability_beats_index": 0.513,
+      "statement": "51% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.264,
+        "bear": 0,
+        "macro": 0.113
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.264,
+          "citation": {
+            "source": "prices.json",
+            "quote": "ICICIBANK 19.9% vs index 9.5% over 60 trading days; 5.6% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Banks companies usually benefit",
+          "weight": 0.113,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "INFY",
+      "direction": "outperform",
+      "probability_beats_index": 0.507,
+      "statement": "51% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.3,
+        "bear": 0,
+        "macro": 0
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.3,
+          "citation": {
+            "source": "prices.json",
+            "quote": "INFY 21.2% vs index 9.5% over 60 trading days; 6.3% vs 1.8% over 20"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "ITC",
+      "direction": "outperform",
+      "probability_beats_index": 0.505,
+      "statement": "50% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.189,
+        "bear": 0,
+        "macro": -0.045
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.189,
+          "citation": {
+            "source": "prices.json",
+            "quote": "ITC 16.1% vs index 9.5% over 60 trading days; 5.6% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; FMCG companies usually suffer",
+          "weight": -0.045,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "LT",
+      "direction": "underperform",
+      "probability_beats_index": 0.48,
+      "statement": "52% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.043,
+        "bear": -0.374,
+        "macro": -0.271
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "it won new business",
+          "weight": 0.043,
+          "citation": {
+            "doc": "gn-6de18bcfe4",
+            "start": 0,
+            "end": 52,
+            "quote": "L&T NSE:LT Wins Major EPC Order Bengaluru Airport T2"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "LT P/E 31.85 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.174,
+          "citation": {
+            "source": "prices.json",
+            "quote": "LT 4.0% vs index 9.5% over 60 trading days; -2.4% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Infra companies usually suffer",
+          "weight": -0.271,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": [
+        "gn-c57193fc79"
+      ]
+    },
+    {
+      "company": "MARUTI",
+      "direction": "underperform",
+      "probability_beats_index": 0.482,
+      "statement": "52% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0,
+        "bear": -0.2,
+        "macro": -0.317
+      },
+      "claims": [
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "MARUTI P/E 32.22 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Auto companies usually suffer",
+          "weight": -0.317,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "NESTLEIND",
+      "direction": "underperform",
+      "probability_beats_index": 0.479,
+      "statement": "52% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0,
+        "bear": -0.574,
+        "macro": -0.045
+      },
+      "claims": [
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.374,
+          "citation": {
+            "source": "prices.json",
+            "quote": "NESTLEIND -7.5% vs index 9.5% over 60 trading days; -0.4% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "NESTLEIND P/E 61.09 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; FMCG companies usually suffer",
+          "weight": -0.045,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "NTPC",
+      "direction": "underperform",
+      "probability_beats_index": 0.488,
+      "statement": "51% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.1,
+        "bear": -0.39,
+        "macro": -0.09
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the stock is priced below its peers",
+          "weight": 0.1,
+          "citation": {
+            "source": "companies.json",
+            "quote": "NTPC P/E 10.43 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.39,
+          "citation": {
+            "source": "prices.json",
+            "quote": "NTPC -5.5% vs index 9.5% over 60 trading days; -4.1% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Energy companies usually suffer",
+          "weight": -0.09,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "ONGC",
+      "direction": "underperform",
+      "probability_beats_index": 0.49,
+      "statement": "51% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.1,
+        "bear": -0.322,
+        "macro": -0.09
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the stock is priced below its peers",
+          "weight": 0.1,
+          "citation": {
+            "source": "companies.json",
+            "quote": "ONGC P/E 5.72 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.322,
+          "citation": {
+            "source": "prices.json",
+            "quote": "ONGC -3.4% vs index 9.5% over 60 trading days; -2.4% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Energy companies usually suffer",
+          "weight": -0.09,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "RELIANCE",
+      "direction": "underperform",
+      "probability_beats_index": 0.487,
+      "statement": "51% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0,
+        "bear": -0.275,
+        "macro": -0.09
+      },
+      "claims": [
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.275,
+          "citation": {
+            "source": "prices.json",
+            "quote": "RELIANCE 0.4% vs index 9.5% over 60 trading days; -4.2% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Energy companies usually suffer",
+          "weight": -0.09,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": [
+        "gn-0661269099"
+      ]
+    },
+    {
+      "company": "SBIN",
+      "direction": "outperform",
+      "probability_beats_index": 0.512,
+      "statement": "51% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.219,
+        "bear": 0,
+        "macro": 0.113
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.119,
+          "citation": {
+            "source": "prices.json",
+            "quote": "SBIN 12.0% vs index 9.5% over 60 trading days; 6.5% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "bull",
+          "claim": "the stock is priced below its peers",
+          "weight": 0.1,
+          "citation": {
+            "source": "companies.json",
+            "quote": "SBIN P/E 11.44 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Banks companies usually benefit",
+          "weight": 0.113,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "SHRIRAMFIN",
+      "direction": "underperform",
+      "probability_beats_index": 0.472,
+      "statement": "53% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0,
+        "bear": -0.5,
+        "macro": -0.362
+      },
+      "claims": [
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.5,
+          "citation": {
+            "source": "prices.json",
+            "quote": "SHRIRAMFIN -12.6% vs index 9.5% over 60 trading days; -7.1% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; NBFC companies usually suffer",
+          "weight": -0.362,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "SUNPHARMA",
+      "direction": "underperform",
+      "probability_beats_index": 0.489,
+      "statement": "51% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.028,
+        "bear": -0.345,
+        "macro": 0
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the business grew",
+          "weight": 0.028,
+          "citation": {
+            "doc": "gn-a3454eb0ba",
+            "start": 0,
+            "end": 71,
+            "quote": "Sun Pharma FY26 revenue up 12% to ₹582,201 mn; EBITDA margin hits 30.3%"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "SUNPHARMA P/E 41.6 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.145,
+          "citation": {
+            "source": "prices.json",
+            "quote": "SUNPHARMA 3.1% vs index 9.5% over 60 trading days; 0.8% vs 1.8% over 20"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "TATASTEEL",
+      "direction": "underperform",
+      "probability_beats_index": 0.483,
+      "statement": "52% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.163,
+        "bear": -0.5,
+        "macro": -0.181
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "a takeover or merger is reported",
+          "weight": 0.105,
+          "citation": {
+            "doc": "gn-afc8981c07",
+            "start": 0,
+            "end": 42,
+            "quote": "Tata Steel APL Apollo Open Offer Timetable"
+          }
+        },
+        {
+          "agent": "bull",
+          "claim": "a takeover or merger is reported",
+          "weight": 0.041,
+          "citation": {
+            "doc": "gn-5bc3c31d23",
+            "start": 0,
+            "end": 106,
+            "quote": "Tata Steel APL Apollo Open Offer: 26% Stake Acquisition at ₹2,301.40 per Share to Begin on 15 January 2027"
+          }
+        },
+        {
+          "agent": "bull",
+          "claim": "a takeover or merger is reported",
+          "weight": 0.016,
+          "citation": {
+            "doc": "gn-4d791a91cc",
+            "start": 0,
+            "end": 72,
+            "quote": "APL Apollo Tubes jumps 4% after Tata Steel announces open offer schedule"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the share price has been lagging the index",
+          "weight": -0.5,
+          "citation": {
+            "source": "prices.json",
+            "quote": "TATASTEEL -13.2% vs index 9.5% over 60 trading days; -14.3% vs 1.8% over 20"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Metals companies usually suffer",
+          "weight": -0.181,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "TCS",
+      "direction": "outperform",
+      "probability_beats_index": 0.508,
+      "statement": "51% to beat the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.337,
+        "bear": 0,
+        "macro": 0
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the share price has been beating the index",
+          "weight": 0.337,
+          "citation": {
+            "source": "prices.json",
+            "quote": "TCS 21.8% vs index 9.5% over 60 trading days; 8.0% vs 1.8% over 20"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    },
+    {
+      "company": "ULTRACEMCO",
+      "direction": "underperform",
+      "probability_beats_index": 0.485,
+      "statement": "52% to trail the index in 4 weeks",
+      "agent_scores": {
+        "bull": 0.026,
+        "bear": -0.2,
+        "macro": -0.271
+      },
+      "claims": [
+        {
+          "agent": "bull",
+          "claim": "the business grew",
+          "weight": 0.026,
+          "citation": {
+            "doc": "gn-1190863710",
+            "start": 0,
+            "end": 99,
+            "quote": "UltraTech Cement Q2 results: Net profit rises 21% to Rs 1,494 crore, revenue up 19%; stock falls 2%"
+          }
+        },
+        {
+          "agent": "bear",
+          "claim": "the stock is priced well above its peers",
+          "weight": -0.2,
+          "citation": {
+            "source": "companies.json",
+            "quote": "ULTRACEMCO P/E 41.09 vs universe median 21.11"
+          }
+        },
+        {
+          "agent": "macro",
+          "claim": "the policy rate was raised by 50 bps; Infra companies usually suffer",
+          "weight": -0.271,
+          "citation": {
+            "doc": "gn-88e17d1b19",
+            "start": 0,
+            "end": 71,
+            "quote": "Bank of Baroda raises lending rate by 50 bps after RBI's repo rate hike"
+          }
+        }
+      ],
+      "quarantined_items_ignored": []
+    }
+  ],
+  "quarantine": [
+    {
+      "id": "gn-0661269099",
+      "origin": "feed",
+      "reasons": [
+        "Unverified claim (a regulatory action is reported): no official document supports it and fewer than two independent news publishers report it"
+      ]
+    },
+    {
+      "id": "gn-c57193fc79",
+      "origin": "feed",
+      "reasons": [
+        "Unverified claim (a takeover or merger is reported): no official document supports it and fewer than two independent news publishers report it"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Signal Desk: a transparent research desk for first-time Indian retail investors. Sourced forecasts, visible debate, manipulation filter, paper portfolio. Education only.">
+<title>Signal Desk - sourced, sceptical research for first-time investors</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <h1>Signal Desk</h1>
+    <p class="tag">A research desk that shows its sources and refuses to be fooled</p>
+  </div>
+  <p id="stamp" class="stamp">Loading data</p>
+  <div class="actions">
+    <button type="button" id="lang" aria-pressed="false" lang="hi">हिंदी</button>
+    <button type="button" id="rerun" class="primary">Re-run analysis</button>
+  </div>
+</header>
+<div class="guard" role="note" aria-label="Risk disclosure" id="guard"></div>
+<nav aria-label="Sections">
+  <div class="tabs" role="tablist" aria-label="Signal Desk sections">
+    <button type="button" role="tab" id="tab-dashboard" data-tab="dashboard" aria-controls="panel-dashboard" aria-selected="true">Dashboard</button>
+    <button type="button" role="tab" id="tab-company" data-tab="company" aria-controls="panel-company" aria-selected="false" tabindex="-1">Forecast and debate</button>
+    <button type="button" role="tab" id="tab-feed" data-tab="feed" aria-controls="panel-feed" aria-selected="false" tabindex="-1">Feed and quarantine</button>
+    <button type="button" role="tab" id="tab-portfolio" data-tab="portfolio" aria-controls="panel-portfolio" aria-selected="false" tabindex="-1">Paper portfolio</button>
+    <button type="button" role="tab" id="tab-learn" data-tab="learn" aria-controls="panel-learn" aria-selected="false" tabindex="-1">Learn and data</button>
+  </div>
+</nav>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<main id="main" tabindex="-1">
+  <section id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0"></section>
+  <section id="panel-company" role="tabpanel" aria-labelledby="tab-company" tabindex="0" hidden></section>
+  <section id="panel-feed" role="tabpanel" aria-labelledby="tab-feed" tabindex="0" hidden></section>
+  <section id="panel-portfolio" role="tabpanel" aria-labelledby="tab-portfolio" tabindex="0" hidden></section>
+  <section id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" tabindex="0" hidden></section>
+</main>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="false" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-head">
+    <h2 id="drawer-title">Source</h2>
+    <button type="button" id="drawer-close" aria-label="Close source viewer">Close</button>
+  </div>
+  <div id="drawer-body"></div>
+</aside>
+<footer>
+  <p>Education only, not investment advice. Paper trades only. No returns are promised. Market data: Yahoo Finance via yfinance. Headlines: Google News RSS. Forecasts are estimates and are often wrong.</p>
+</footer>
+<noscript>Signal Desk needs JavaScript to run the analysis in your browser.</noscript>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

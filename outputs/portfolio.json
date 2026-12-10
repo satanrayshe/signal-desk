@@ -1,0 +1,100 @@
+{
+  "generated_from": "NSE live snapshot",
+  "synthetic_sample": false,
+  "as_of": "2026-12-10",
+  "type": "paper portfolio, long only",
+  "limits": {
+    "max_position": 0.1,
+    "max_sector": 0.3,
+    "drawdown_stop": 0.08,
+    "max_invested": 0.9
+  },
+  "positions": [
+    {
+      "company": "HDFCBANK",
+      "sector": "Banks",
+      "weight": 0.0413,
+      "probability_beats_index": 0.5153,
+      "beta": 1.1723
+    },
+    {
+      "company": "SBIN",
+      "sector": "Banks",
+      "weight": 0.0311,
+      "probability_beats_index": 0.5115,
+      "beta": 0.9501
+    },
+    {
+      "company": "ICICIBANK",
+      "sector": "Banks",
+      "weight": 0.0292,
+      "probability_beats_index": 0.513,
+      "beta": 1.2479
+    },
+    {
+      "company": "AXISBANK",
+      "sector": "Banks",
+      "weight": 0.0227,
+      "probability_beats_index": 0.5097,
+      "beta": 1.1596
+    },
+    {
+      "company": "HCLTECH",
+      "sector": "IT",
+      "weight": 0.0197,
+      "probability_beats_index": 0.512,
+      "beta": 0.66
+    },
+    {
+      "company": "TCS",
+      "sector": "IT",
+      "weight": 0.0157,
+      "probability_beats_index": 0.5082,
+      "beta": 0.585
+    },
+    {
+      "company": "INFY",
+      "sector": "IT",
+      "weight": 0.0153,
+      "probability_beats_index": 0.5073,
+      "beta": 0.6907
+    }
+  ],
+  "cash": 0.825,
+  "sector_weights": {
+    "Banks": 0.1243,
+    "IT": 0.0507
+  },
+  "stress_tests": [
+    {
+      "scenario": "Market falls 10%",
+      "assumption": "each holding moves by its beta times -10%",
+      "portfolio_pnl": -0.0173,
+      "breaches_drawdown_stop": false
+    },
+    {
+      "scenario": "Surprise 50 bps rate hike",
+      "assumption": "index -2% times beta, plus 3% times the sector rate sensitivity",
+      "portfolio_pnl": -0.0025,
+      "breaches_drawdown_stop": false
+    },
+    {
+      "scenario": "Largest holding gaps down 20%",
+      "assumption": "one position falls 20% overnight, others unchanged",
+      "portfolio_pnl": -0.0083,
+      "breaches_drawdown_stop": false
+    }
+  ],
+  "walk_forward": {
+    "from": "2026-03-10",
+    "to": "2026-12-10",
+    "sharpe": -0.4947,
+    "max_drawdown": 0.0281,
+    "total_return": -0.0082,
+    "index_sharpe": 0.6696,
+    "index_max_drawdown": 0.1026,
+    "index_return": 0.0704,
+    "drawdown_stops_triggered": 0
+  },
+  "disclaimer": "Paper trades only. Educational output, not investment advice. Past and simulated results do not predict future returns."
+}
