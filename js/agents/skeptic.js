@@ -140,8 +140,8 @@ export function runSkeptic(feed, docs, macro) {
       targets.forEach(function (co) { cites = cites.concat(corroborate(co, c.key, f.id)); });
       if (cites.length) corro = corro.concat(cites);
       var pubs = 0;
-        if (c.severe && !official && !cites.length) targets.forEach(function (co) { pubs = Math.max(pubs, publishers(f, co, c.key)); });
-        if (c.severe && !official && !cites.length && pubs < 2) {
+      if (c.severe && !official && !cites.length) targets.forEach(function (co) { pubs = Math.max(pubs, publishers(f, co, c.key)); });
+      if (c.severe && !official && !cites.length && pubs < 2) {
         var den = [];
         targets.forEach(function (co) { den = den.concat(denial(co, c.key)); });
         reasons.push({ code: 'unverified', text: 'Unverified claim (' + RULE_BY_KEY[c.key].en + '): no official document supports it and fewer than two independent news publishers report it' + (den.length ? ', and an official document denies it' : ''), start: c.start, end: c.end, quote: c.quote, denial: den[0] || null });

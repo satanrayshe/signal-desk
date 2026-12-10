@@ -68,6 +68,18 @@ UNIVERSE = [
 MARKET_QUERIES = ["RBI repo rate MPC decision", "India CPI inflation"]
 
 
+def publisher_type(publisher: str) -> str:
+    """Rough source class from the publisher name: official, social, blog or news."""
+    p = publisher.lower()
+    if re.search(r"gov\.in|\bpib\b|\brbi\b|reserve bank|\bsebi\b|nse india|bse india|nseindia|bseindia", p):
+        return "official"
+    if re.search(r"facebook|instagram|linkedin|twitter|x\.com|reddit|telegram|youtube|threads", p):
+        return "social"
+    if re.search(r"blog|substack|medium|wordpress|newsletter", p):
+        return "blog"
+    return "news"
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -208,7 +220,7 @@ def fetch_feed() -> list[dict]:
                 "id": "gn-" + hashlib.sha1(it["link"].encode("utf-8")).hexdigest()[:10],
                 "date": it["dt"].astimezone(IST).strftime("%Y-%m-%d"),
                 "published_at": it["dt"].astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
-                "source": it["publisher"], "source_type": "news", "companies": list(companies),
+                "source": it["publisher"], "source_type": publisher_type(it["publisher"]), "companies": list(companies),
                 "title": it["title"], "text": "", "url": it["link"], "attribution": NEWS_SOURCE,
             }
             kept += 1

@@ -196,8 +196,8 @@ export function parseJsonLoose(text, warnings, path) {
 
 export function sourceType(explicit, source) {
   var s = (String(explicit || '') + ' ' + String(source || '')).toLowerCase();
-  if (/official|exchange|\bnse\b|\bbse\b|sebi|\brbi\b|regulator|filing|press release|ministry|government/.test(s)) return 'official';
-  if (/social|twitter|tweet|x\.com|reddit|telegram|whatsapp|forum|stocktwits|youtube|post|chat/.test(s)) return 'social';
+  if (/official|exchange|\bnse\b|\bbse\b|sebi|\brbi\b|regulator|filing|press release|ministry|government|gov\.in|\bpib\b/.test(s)) return 'official';
+  if (/social|twitter|tweet|x\.com|reddit|telegram|whatsapp|forum|stocktwits|youtube|facebook|instagram|linkedin|threads|post|chat/.test(s)) return 'social';
   if (/blog|substack|medium|newsletter|opinion|tipster/.test(s)) return 'blog';
   if (/news|times|wire|reuters|pti|mint|standard|express|tv|journal|press|media|daily|herald|business/.test(s)) return 'news';
   return 'unknown';

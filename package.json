@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test",
+    "coverage": "node --test --experimental-test-coverage",
     "outputs": "node tools/make_outputs.mjs"
   }
 }

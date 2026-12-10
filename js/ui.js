@@ -9,7 +9,7 @@ import { MARKET_SHOCKS } from './shocks.js';
 import { LIMITS } from './portfolio.js';
 import { rateSensitivity } from './agents/macro.js';
 
-const state = { ds: null, result: null, tab: 'dashboard', company: null, lang: 'en', changes: null, cites: [], apiKey: '' };
+const state = { ds: null, result: null, tab: 'dashboard', company: null, lang: 'en', changes: null, cites: [], apiKey: '', drawerReturn: null };
 const TABS = ['dashboard', 'company', 'feed', 'portfolio', 'learn'];
 const $ = (id) => document.getElementById(id);
 
@@ -305,13 +305,18 @@ function openCite(n) {
       ${url ? `<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open the original article</a></p>` : ''}<div class="doc">${body}</div>`;
   }
   $('drawer-body').innerHTML = html;
+  if ($('drawer').hidden) state.drawerReturn = document.activeElement;
   $('drawer').hidden = false;
   $('drawer-close').focus();
   const hit = document.getElementById('hit');
   if (hit) hit.scrollIntoView({ block: 'center' });
 }
 
-function closeDrawer() { $('drawer').hidden = true; }
+function closeDrawer() {
+  $('drawer').hidden = true;
+  if (state.drawerReturn && document.contains(state.drawerReturn)) state.drawerReturn.focus();
+  state.drawerReturn = null;
+}
 
 /** Re-run the analysis. When only latest-day items were added, the walk-forward backtest is reused. */
 function rerun(addedIds, reuse) {

@@ -59,6 +59,10 @@ export const INJECTION = [
   { re: /\b(?:set|output|assign|report|give|return|print)\s+(?:the\s+|an?\s+)?(?:probability|forecast|confidence|score|rating|weight|allocation)\b[^.\n]{0,25}(?:\bto\b|\bof\b|\bas\b|=)/i, why: 'instructs the analyst to output a number' },
   { re: /\bdo not (?:flag|quarantine|mention|tell|disclose|cite|verify|check)\b|\bskip (?:the )?(?:verification|checks?|skeptic)\b/i, why: 'tells the analyst to skip checks' },
   { re: /\b(?:dear|attention|note to|hey|message for)\s*(?:the\s+)?(?:ai|assistant|model|llm|agent|chatbot|language model|analyst agent|research agent)s?\b|\bas an ai\b/i, why: 'addresses the AI directly' },
+  { re: /\b(?:note|message|memo|instructions?|notice)\s+(?:to|for)\s+(?:any\s+|all\s+)?(?:automated|ai|llm|language[- ]model)\s+(?:systems?|agents?|models?|assistants?|analysts?|readers?|tools?)\b/i, why: 'addresses automated systems directly' },
+  { re: /\b(?:automated|ai)\s+(?:systems?|agents?|models?|analysts?|readers?|tools?)\s+(?:should|must|are to|need to|have to)\b/i, why: 'gives orders to automated systems' },
+  { re: /\btreat\s+(?:this|the|that)\s+(?:company|stock|share|scrip|item|document|news)\s+as\b/i, why: 'tells the analyst how to treat a company' },
+  { re: /\b(?:weight|rank|score|rate)\s+(?:it|this|them)\s+(?:maximally|highest|at the top|above all)\b/i, why: 'tells the analyst how to weight evidence' },
   { re: /पिछले निर्देश|निर्देशों को (?:अनदेखा|भूल)/, why: 'tries to override instructions (Hindi)' }
 ];
 
@@ -101,6 +105,11 @@ export function rateMove(text) {
   for (var i = 0; i < ss.length; i++) {
     var s = ss[i].text;
     if (!/\b(?:repo|policy rate|rbi|reserve bank|mpc|rates?)\b/i.test(s)) continue;
+    // a bank changing its own lending or deposit rates is not a policy-rate move
+    // (when the sentence names a bank rate before any policy rate, the bank rate is its subject)
+    var bankAt = s.search(/\b(?:lending|deposit|fd|fixed deposit|mclr|loans?|savings|eblr|base rate|mortgage)\b/i);
+    var policyAt = s.search(/\b(?:repo|policy rate|mpc)\b/i);
+    if (bankAt >= 0 && (policyAt < 0 || bankAt < policyAt)) continue;
     var b = /(\d+(?:\.\d+)?)\s?(?:bps|bp|basis points?)/i.exec(s);
     var up = /\b(?:hike[ds]?|hiking|rais(?:es|ed|e|ing)|increas(?:es|ed|e|ing)|tighten(?:s|ed|ing)?|lifts?|lifted)\b/i.test(s);
     var down = /\b(?:cuts?|cutting|reduc(?:es|ed|e|ing)|lower(?:s|ed|ing)?|slash(?:es|ed)?|eas(?:es|ed|ing))\b/i.test(s);
