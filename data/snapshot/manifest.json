@@ -1,1 +1,1 @@
-{"label":"NSE live snapshot","synthetic":false,"fetched_at":"2026-12-10T14:14:21Z","sources":{"prices":"Yahoo Finance via yfinance","news":"Google News RSS"},"index":"NIFTY50 (^NSEI)","files":["prices.json","companies.json","feed.json"]}
+{"label":"NSE live snapshot","synthetic":false,"fetched_at":"2026-12-10T14:14:21Z","sources":{"prices":"Yahoo Finance via yfinance","news":"Google News RSS"},"index":"NIFTY50 (^NSEI)","files":["prices.json.gz","companies.json","feed.json.gz"]}

@@ -6,13 +6,16 @@ Sources
 * Prices and fundamentals: Yahoo Finance via the ``yfinance`` package.
 * Headlines: Google News RSS search feeds.
 
-Output: ``data/snapshot/{manifest,prices,companies,feed}.json``. Every record
-carries a source attribution and every file a ``fetched_at`` timestamp.
+Output: ``data/snapshot/manifest.json``, ``companies.json``, ``prices.json.gz``
+and ``feed.json.gz``. The two large files are gzipped JSON to keep the repository
+small; the app and the Node tools decompress them on load. Every record carries a
+source attribution and every file a ``fetched_at`` timestamp.
 
 Usage: ``python data/fetch.py``. Exits non-zero only if no prices could be fetched.
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import re
@@ -70,8 +73,16 @@ def now_iso() -> str:
 
 
 def write_json(name: str, obj) -> None:
+    """Write compact JSON. Names ending in .gz are gzipped with a fixed mtime so
+    an unchanged snapshot produces identical bytes and no new commit."""
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if name.endswith(".gz"):
+        data = gzip.compress(data, compresslevel=9, mtime=0)
+        stale = OUT / name[:-3]
+        if stale.exists():
+            stale.unlink()
+    (OUT / name).write_bytes(data)
 
 
 def num(value, digits: int = 2):
@@ -226,7 +237,7 @@ def main() -> int:
         print("No prices fetched; keeping the previous snapshot.", file=sys.stderr)
         return 1
     records.sort(key=lambda r: (r["date"], r["ticker"]))
-    write_json("prices.json", {"fetched_at": fetched_at, "source": PRICE_SOURCE, "records": records})
+    write_json("prices.json.gz", {"fetched_at": fetched_at, "source": PRICE_SOURCE, "records": records})
 
     print("Fetching fundamentals...")
     companies = fetch_companies(yf, fetched_at)
@@ -238,18 +249,18 @@ def main() -> int:
     n_feed = None
     try:
         items = fetch_feed()
-        write_json("feed.json", {"fetched_at": fetched_at, "source": NEWS_SOURCE, "items": items})
+        write_json("feed.json.gz", {"fetched_at": fetched_at, "source": NEWS_SOURCE, "items": items})
         n_feed = len(items)
     except Exception as exc:  # noqa: BLE001
-        print(f"News fetch failed ({exc}); keeping the previous feed.json.", file=sys.stderr)
-        if not (OUT / "feed.json").exists():
-            write_json("feed.json", {"fetched_at": fetched_at, "source": NEWS_SOURCE, "items": []})
+        print(f"News fetch failed ({exc}); keeping the previous feed.json.gz.", file=sys.stderr)
+        if not (OUT / "feed.json.gz").exists():
+            write_json("feed.json.gz", {"fetched_at": fetched_at, "source": NEWS_SOURCE, "items": []})
 
     write_json("manifest.json", {
         "label": "NSE live snapshot", "synthetic": False, "fetched_at": fetched_at,
         "sources": {"prices": PRICE_SOURCE, "news": NEWS_SOURCE},
         "index": f"{INDEX_ID} ({INDEX_SYMBOL})",
-        "files": ["prices.json", "companies.json", "feed.json"],
+        "files": ["prices.json.gz", "companies.json", "feed.json.gz"],
     })
 
     dates = sorted({r["date"] for r in records})

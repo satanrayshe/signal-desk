@@ -8,6 +8,46 @@ Live app: https://satanrayshe.github.io/signal-desk/
 
 Repository: https://github.com/satanrayshe/signal-desk
 
+## At a glance
+
+| | |
+|---|---|
+| **Chosen vertical** | "Signal in the noise" (promptwaves 2026, PromptWars x jsmyn.labs): a multi-agent research desk for first-time retail investors in India |
+| **Persona** | A first-time investor who has a few stocks in mind, sees headlines and social posts about them, and cannot tell which ones to trust |
+| **What it decides** | For each stock, the probability that it beats the NIFTY 50 over the next 4 weeks, which evidence to trust or quarantine, and how a paper portfolio should be sized within risk limits |
+| **Stack** | Plain HTML, CSS and ES modules, no build step and no runtime dependencies. Python + `yfinance` for the data fetch. GitHub Actions for tests and data refresh, GitHub Pages for hosting. Optional Google Gemini (`gemini-2.5-flash`) summary with the user's own key |
+| **Run it** | Open the live app, or serve the folder with any static server (`python -m http.server`) and open `index.html`. Tests: `npm test` |
+
+## Approach and logic
+
+1. **Load.** `js/loader.js` reads the snapshot (prices, company fundamentals, headlines) and normalises it. Every record keeps its source.
+2. **Filter first.** The Skeptic (`js/agents/skeptic.js`) checks every feed item before any other agent sees it: prompt-injection patterns, coordinated hype bursts, promotional language from weak sources, and severe claims without an official source or two independent publishers. Rejected items go to quarantine with the reason and get zero weight.
+3. **Debate.** Bull, Bear and Macro agents turn accepted evidence and price features into claims. Each claim has a signed weight and a citation (document id, offsets and the quoted text, or the price rows it was computed from).
+4. **Decide.** The Judge (`js/agents/judge.js`) adds the weights in log-odds, converts them to a probability, shrinks toward 50% by a factor fitted on a walk-forward backtest, and clamps to 15-85%. It shows its arithmetic.
+5. **Size.** `js/portfolio.js` builds a long-only paper portfolio from the forecasts, scaled by conviction and held inside hard limits (10% per stock, 30% per sector, 90% invested, 8% drawdown stop), then stress-tests it.
+6. **Explain.** `js/explain.js` writes a short plain-language summary in English or Hindi with the disclosure attached.
+7. **Re-run.** Adding a feed item (or pressing a market-shock button) re-runs steps 2 to 6 in the browser in milliseconds and lists exactly what changed and why.
+
+## Assumptions
+
+- The user wants education, not a trading signal. The desk outputs probabilities and reasons, never "buy" or "sell", and trades on paper only.
+- The universe is 24 large, liquid NSE stocks across 10 sectors, benchmarked against the NIFTY 50, over a 20-trading-day horizon.
+- Yahoo Finance and Google News RSS are accurate enough for education but can be delayed or incomplete. The app shows the "Data as of" time.
+- Source credibility follows a fixed order: official (RBI, exchange filings, company releases) above established news, above blogs, above social posts. The source type of an item added in the browser is taken as given.
+- Sector sensitivities to interest rates and the stress-test shocks are stated heuristics, not estimated parameters.
+- A 4-week edge on large caps is small, so forecasts near 50% are expected. The backtest measures this rather than hiding it.
+
+## How it scores against the evaluation areas
+
+| Area | Evidence |
+|---|---|
+| Problem statement alignment | All eight requirements and the three market-shock tests are mapped to code below. Judges can add any item and re-run live. |
+| Code quality | One small module per agent in `js/agents/`, pure functions with JSDoc, no build step, no dependencies. The same modules run in the browser, in the tests and in `tools/make_outputs.mjs`. |
+| Security | Content-Security-Policy (`script-src 'self'`, no inline script, no `eval`), all untrusted text escaped before rendering, prompt-injection quarantine, optional API key kept in memory only and never stored or committed, no secrets in the repo. See [SECURITY.md](SECURITY.md). |
+| Efficiency | Full analysis of 24 stocks and 300+ headlines runs in about 30 ms in the browser. Per-item text analysis is cached, burst detection is capped per company, the core makes zero model calls (zero running cost), and the snapshot is gzipped to about 250 KB. |
+| Testing | `npm test` runs dependency-free `node --test` suites: injection detection, hype bursts, citation integrity, probability range, portfolio limits, loader tolerance, the committed snapshot, and the three market shocks end to end. CI runs them on every push and before every data refresh is committed. |
+| Accessibility | Semantic landmarks, skip link, labelled form controls, ARIA tabs with keyboard support, `aria-live` re-run announcements, text alternatives for charts, WCAG AA contrast, reduced-motion support and a Hindi toggle. |
+
 ## The problem
 
 A first-time investor sees a price chart, a few headlines and a lot of social media posts. Some of those posts are planted. Most tools either give a confident "buy" with no sources, or bury the reader in jargon.
@@ -69,7 +109,7 @@ Other hash flags, useful for linking to a state:
 - **Prices, volumes and fundamentals:** Yahoo Finance, fetched with the `yfinance` Python package. About 20 large NSE stocks across several sectors, plus `^NSEI` (NIFTY 50) as the index.
 - **Headlines:** Google News RSS search per company. Each item keeps its title, publisher, link and published date.
 
-`data/fetch.py` writes `data/snapshot/manifest.json`, `prices.json`, `companies.json` and `feed.json`. The manifest carries a `fetched_at` timestamp and every record carries its source. The app header shows "Data as of" with that timestamp and the sources.
+`data/fetch.py` writes `data/snapshot/manifest.json`, `companies.json`, `prices.json.gz` and `feed.json.gz`. The two large files are gzipped JSON to keep the repository small; the app and the Node tools decompress them on load. The manifest carries a `fetched_at` timestamp and every record carries its source. The app header shows "Data as of" with that timestamp and the sources.
 
 `.github/workflows/refresh-data.yml` runs the fetch every 3 hours on weekdays and commits the new snapshot, so the live app reads recent data without a server.
 

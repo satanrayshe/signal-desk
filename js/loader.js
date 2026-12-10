@@ -449,6 +449,20 @@ export function addFeedItem(ds, o) {
   return item;
 }
 
+/*
+ * Decode fetched bytes as UTF-8 text, gunzipping first when they start with the
+ * gzip magic number. The large snapshot files are stored as .json.gz; checking the
+ * bytes (not the name) also works if a server has already decoded them.
+ */
+function bytesToText(buf) {
+  var u = new Uint8Array(buf);
+  if (u.length > 2 && u[0] === 0x1f && u[1] === 0x8b) {
+    if (typeof DecompressionStream !== 'function') return Promise.reject(new Error('This browser cannot decompress the data snapshot'));
+    return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  }
+  return Promise.resolve(new TextDecoder('utf-8').decode(u));
+}
+
 /* Browser: load a dataset folder that carries a manifest.json listing its files. */
 export function loadFromUrl(base) {
   base = base.replace(/\/+$/, '');
@@ -458,10 +472,10 @@ export function loadFromUrl(base) {
   }).then(function (man) {
     var list = man.files || [];
     return Promise.all(list.map(function (p) {
-      return fetch(base + '/' + p, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : null; });
+      return fetch(base + '/' + p, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.arrayBuffer().then(bytesToText) : null; });
     })).then(function (texts) {
       var files = {};
-      list.forEach(function (p, i) { if (texts[i] !== null) files[p] = texts[i]; });
+      list.forEach(function (p, i) { if (texts[i] !== null) files[p.replace(/\.gz$/i, '')] = texts[i]; });
       return buildDataset(files, { label: man.label || base, synthetic: !!man.synthetic, fetched_at: man.fetched_at, sources: man.sources });
     });
   });
