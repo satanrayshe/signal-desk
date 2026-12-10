@@ -17,11 +17,21 @@ const COMPANIES = [
   { id: 'A10', name: 'Kappa Finance', sector: 'NBFC', pe: 18, de: null, drift: -0.0008 }
 ];
 
+/**
+ * Seeded pseudo-random generator, so the fixture market is the same on every run.
+ * @param {number} seed integer seed
+ * @returns {function(): number} generator of numbers in [0, 1)
+ */
 function rng(seed) {
   let s = seed >>> 0;
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
 
+/**
+ * ISO date of the i-th weekday after 1 January 2030.
+ * @param {number} i trading-day index
+ * @returns {string} date as YYYY-MM-DD
+ */
 function isoDay(i) {
   const d = new Date(Date.UTC(2030, 0, 1));
   let n = 0;

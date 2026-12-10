@@ -6,6 +6,7 @@ import { clamp, pct } from '../util.js';
 import { priceCite } from '../features.js';
 
 /**
+ * Build the Bear's claims for one company.
  * @param {object} ctx { ds, co, f, T, text, medPe } built by engine.analyze
  * @returns {{claims: object[]}} negative-weight claims, each with a citation
  */

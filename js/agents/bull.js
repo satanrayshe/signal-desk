@@ -6,6 +6,7 @@ import { clamp, pct } from '../util.js';
 import { priceCite } from '../features.js';
 
 /**
+ * Build the Bull's claims for one company.
  * @param {object} ctx { ds, co, f, T, text, medPe, pumped } built by engine.analyze
  * @returns {{claims: object[], notes: object[]}} positive-weight claims, each with a citation
  */

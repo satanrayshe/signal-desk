@@ -14,32 +14,53 @@ import { judge } from './agents/judge.js';
 import { buildPortfolio } from './portfolio.js';
 import { backtest } from './backtest.js';
 
-/** Text claims about one company from sources the Skeptic accepted, strongest first, repeats discounted. */
+/** Weight multipliers by how well a text claim is supported. */
+const UNOFFICIAL_WEIGHT = 0.35;
+const CORROBORATED_WEIGHT = 0.5;
+/** Trading days over which text evidence decays by a factor of e. */
+const EVIDENCE_DECAY_DAYS = 45;
+/** At most this many claims of one kind count, each repeat multiplied by the discount. */
+const MAX_REPEATS = 3;
+const REPEAT_DISCOUNT = 0.4;
+/** Claims lighter than this are dropped. */
+const MIN_CLAIM_WEIGHT = 0.01;
+/** Quarantined hype within this many trading days marks a price rise as possibly pumped. */
+const PUMP_WINDOW_DAYS = 10;
+
+/**
+ * Text claims about one company from sources the Skeptic accepted, strongest first, repeats discounted.
+ * @param {object} co company record
+ * @param {object[]} docs documents dated on or before the run date
+ * @param {object} sk output of runSkeptic
+ * @param {Object<string, object>} byId feed items and documents by id
+ * @param {number} T trading-day index of the run
+ * @returns {object[]} claims { key, w, en, hi, cite }
+ */
 function textEvidence(co, docs, sk, byId, T) {
   const pool = [];
   docs.forEach((d) => {
     if (d.company !== co.id || sk.verdicts[d.id]) return;
     prep(d).claims.forEach((c) => {
       if (c.negated || (!d.official && c.severe)) return;
-      pool.push({ c, item: d, mult: d.official ? 1 : 0.35 });
+      pool.push({ c, item: d, mult: d.official ? 1 : UNOFFICIAL_WEIGHT });
     });
   });
   sk.accepted.forEach((v) => {
     const item = byId[v.id];
     if (item.companies.indexOf(co.id) < 0) return;
     v.keep.forEach((k) => {
-      pool.push({ c: k.claim, item, mult: item.sourceType === 'official' ? 1 : v.cred * (k.corroborated ? 0.5 : 0.35) });
+      pool.push({ c: k.claim, item, mult: item.sourceType === 'official' ? 1 : v.cred * (k.corroborated ? CORROBORATED_WEIGHT : UNOFFICIAL_WEIGHT) });
     });
   });
-  pool.forEach((p) => { p.w = p.c.w * p.mult * Math.exp(-(T - p.item.day) / 45); });
+  pool.forEach((p) => { p.w = p.c.w * p.mult * Math.exp(-(T - p.item.day) / EVIDENCE_DECAY_DAYS); });
   pool.sort((a, b) => b.w - a.w);
   const seen = {}, out = [];
   pool.forEach((p) => {
     const rank = seen[p.c.key] || 0;
     seen[p.c.key] = rank + 1;
-    if (rank >= 3) return;
-    const w = p.w * Math.pow(0.4, rank), rule = RULE_BY_KEY[p.c.key];
-    if (w < 0.01) return;
+    if (rank >= MAX_REPEATS) return;
+    const w = p.w * Math.pow(REPEAT_DISCOUNT, rank), rule = RULE_BY_KEY[p.c.key];
+    if (w < MIN_CLAIM_WEIGHT) return;
     out.push({ key: p.c.key, w: p.c.side * w, en: rule.en, hi: rule.hi, cite: citeOf(p.item, p.c.start, p.c.end) });
   });
   return out;
@@ -70,7 +91,7 @@ export function analyze(ds, opts = {}) {
     const about = (item) => item && (item.origin === 'doc' ? item.company === co.id : item.companies.indexOf(co.id) >= 0);
     const pumped = sk.quarantine.some((v) => {
       const item = byId[v.id];
-      return about(item) && item.origin === 'feed' && T - item.day <= 10 && v.reasons.some((r) => r.code === 'burst' || r.code === 'hype');
+      return about(item) && item.origin === 'feed' && T - item.day <= PUMP_WINDOW_DAYS && v.reasons.some((r) => r.code === 'burst' || r.code === 'hype');
     });
     const ctx = { ds, co, f, T, medPe, pumped, text: textEvidence(co, docs, sk, byId, T) };
     const bull = bullClaims(ctx), bear = bearClaims(ctx), mac = macroClaims(co, events, T);
@@ -86,6 +107,8 @@ export function analyze(ds, opts = {}) {
 
 /**
  * Every text citation must be a verbatim substring of its source at the stated offsets.
+ * @param {object} ds dataset
+ * @param {object} result output of analyze
  * @returns {{total:number, ok:number, bad:string[]}}
  */
 export function verifyCitations(ds, result) {
@@ -109,8 +132,9 @@ export function verifyCitations(ds, result) {
  * Full pipeline: walk-forward calibration, then the live analysis with the calibrated shrink.
  * Pass the previous backtest in opts.backtest to skip recomputing it when only items dated on
  * the latest day were added (they cannot change any earlier checkpoint).
- * @param {object} ds
+ * @param {object} ds dataset from loader.buildDataset
  * @param {{backtest?: object}} [opts]
+ * @returns {object} the live analysis plus { backtest, backtestReused, citationCheck, ms }
  */
 export function run(ds, opts = {}) {
   const t0 = Date.now();
